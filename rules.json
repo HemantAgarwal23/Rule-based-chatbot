@@ -1,0 +1,92 @@
+{
+  "bot_name": "EnggBot",
+  "version": "1.0",
+  "settings": {
+    "min_confidence": 0.5,
+    "max_suggestions": 3,
+    "case_insensitive": true
+  },
+  "intents": [
+    {
+      "name": "greeting",
+      "examples": ["hi", "hello", "hey", "good morning", "good evening"],
+      "patterns": [
+        "\\b(hi|hello|hey)\\b",
+        "\\bgood (morning|evening|afternoon)\\b"
+      ],
+      "responses": [
+        "Hi! What engineering topic are you working on today?",
+        "Hello! Tell me what you need help with (concept, formula, or steps).",
+        "Hey! Ask me anything about your project."
+      ]
+    },
+    {
+      "name": "goodbye",
+      "examples": ["bye", "goodbye", "see you", "exit", "quit"],
+      "patterns": [
+        "\\b(bye|goodbye|see you|cya)\\b",
+        "\\b(exit|quit)\\b"
+      ],
+      "responses": [
+        "Bye! Good luck with your project.",
+        "See you - come back if you want to add more rules.",
+        "Goodbye!"
+      ],
+      "end_conversation": true
+    },
+    {
+      "name": "thanks",
+      "examples": ["thanks", "thank you", "thx"],
+      "patterns": ["\\b(thanks|thank you|thx)\\b"],
+      "responses": [
+        "You're welcome!",
+        "No problem - want an example or a quick quiz?",
+        "Glad to help. What's next?"
+      ]
+    },
+    {
+      "name": "identity",
+      "examples": ["who are you", "what can you do", "help"],
+      "patterns": [
+        "\\b(who are you|what can you do)\\b",
+        "\\bhelp\\b"
+      ],
+      "responses": [
+        "I'm EnggBot, a rule-based chatbot. I match your message to patterns and reply from a response list.",
+        "I'm a simple rule-based bot. Add intents (patterns + responses) in `rules.json` to teach me new topics."
+      ]
+    },
+    {
+      "name": "project_topic",
+      "examples": ["my topic is irrigation", "project is on solar panel", "i am doing vibration analysis"],
+      "patterns": [
+        "\\b(topic|project)\\s*(is|on)\\s*(?P<topic>[a-z0-9\\-\\s]{3,})\\b",
+        "\\bi am doing\\s*(?P<topic>[a-z0-9\\-\\s]{3,})\\b"
+      ],
+      "responses": [
+        "Nice - I'll remember your topic as \"{topic}\". Ask me a question about it.",
+        "Got it. Your project topic is \"{topic}\". What part do you want to work on (aim, methodology, calculations, components)?"
+      ],
+      "slots": ["topic"]
+    },
+    {
+      "name": "ohms_law",
+      "examples": ["ohms law", "calculate voltage", "v = i r"],
+      "patterns": [
+        "\\bohm'?s law\\b",
+        "\\bv\\s*=\\s*i\\s*r\\b",
+        "\\bcalculate (voltage|current|resistance)\\b"
+      ],
+      "responses": [
+        "Ohm's law: V = I*R. If you tell me any two (V, I, R), I can compute the third. Example: V=12V and R=4 ohm -> I=3A.",
+        "Quick recap: V (volts) = I (amps) * R (ohms). Share your values and units."
+      ]
+    }
+  ],
+  "fallback": {
+    "responses": [
+      "I'm not sure. Try rephrasing, or tell me your project topic using: \"my topic is ...\"",
+      "I don't have a rule for that yet. If you want, add a new intent with patterns and responses in `rules.json`."
+    ]
+  }
+}
